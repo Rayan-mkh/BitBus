@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include<cstdint>
+#include"./device.hpp"
 
 class Device; 
 
@@ -12,9 +14,11 @@ public:
     void removeDevice(Device* dev);
     int  getDeviceCount() const;
 
-    void transmit(Device* sender,u_int8_t data);
+    void transmit(Device* sender,uint8_t data);
     void update();
 
 private:
     std::vector<Device*> devices_;
+    
+
 };

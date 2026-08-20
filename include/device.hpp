@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-
+#include <cstdint>
 class Bus;
 
 class Device {
@@ -15,8 +15,8 @@ public:
     Device(std::string name, int id, Bus* busPtr = nullptr, Status st = Pending);
     virtual ~Device();
 
-    virtual void send(u_int8_t data) = 0;
-    virtual void receive(u_int8_t data) = 0;
+    virtual void send(uint8_t data) = 0;
+    virtual void receive(uint8_t data) = 0;
     virtual void update() = 0;
 
     int getId() const;
@@ -30,5 +30,5 @@ protected:
     std::string name_;
     int id_;
     Bus* busPtr_;
-    Status state_;
+    Status st_;
 };
