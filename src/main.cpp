@@ -1,4 +1,6 @@
 #include<iostream>
+#include<fstream>
+#include<vector>
 #include"../include/bus.hpp"
 #include "../include/device.hpp"
 #include "../include/UART.hpp"
@@ -23,7 +25,16 @@ Bus NewBus;
     
  
     std::cout<<"\nThe total number of devices is: "<<NewBus.getDeviceCount()<<"\n"<<std::endl;
-    deviceA.sendMsg("Hello");
+    UART::initVCD("sim.vcd");
+     
+    //send whatever you want here 
+     deviceA.sendMsg("RAYAN");  
+
+     UART::closeVCD();
+
+
+    
+    
 
     return 0;
 }
